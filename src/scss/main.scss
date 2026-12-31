@@ -105,3 +105,22 @@ footer {
 
 /*Выбор типа мандалы*/
 @import 'selected_mandala_type.scss';
+
+/*режим просмотра только канваса*/
+#canvas_only_exit {
+    display: none;
+    position: fixed;
+    left: 10px;
+    bottom: 10px;
+    z-index: 20;
+}
+
+body.canvas_only {
+    .bodywrapper {
+        display: none;
+    }
+
+    #canvas_only_exit {
+        display: block;
+    }
+}

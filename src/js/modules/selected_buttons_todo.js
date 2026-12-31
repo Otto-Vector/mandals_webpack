@@ -19,6 +19,10 @@ for (let i = 0; i < palitra.length; i++) {
   palitra[i].onmousedown = (event) => selected_button(event.target) //передача в функцию визуального содержимого кнопки
 }
 
+//кнопка возврата панелей после режима «только канвас»
+let canvas_only_exit = document.querySelector("#canvas_only_exit")
+canvas_only_exit.onmousedown = () => document.body.classList.remove("canvas_only")
+
 ////функция проверки нажатой кнопки боковых панелей
 function selected_button(selected_target) { //передаётся символ внутри кнопки
 
@@ -212,9 +216,9 @@ function selected_button(selected_target) { //передаётся символ 
     camera.position.z = camera.position.z + 9
   }
 
-  //расширение на весь экран (пока пустое)
+  //скрытие панелей и кнопок, остаётся только канвас
   if (selected_html_content == "\u25A3") {
-    console.log('\u25A3')
+    document.body.classList.add("canvas_only")
   }
 
   //активация панели помощи справа или слева

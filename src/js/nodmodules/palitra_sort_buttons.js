@@ -12,7 +12,7 @@ import {axis, plain_x_cube, dots} from '../my.js'
 
   ///palitra
   //задаём массив кнопок
-  let palitra = document.querySelectorAll(".palitra_button")
+  let palitra = document.querySelectorAll("#palitra .palitra_button, #left_panel .palitra_button")
   
 
   //нажатие кнопки сортировки статы

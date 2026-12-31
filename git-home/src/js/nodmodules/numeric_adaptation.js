@@ -22,13 +22,14 @@ function numeric_adaptation_Node_elements(input_string_array_fn, to_Node, now_re
     //пересборка каждой строки по убыванию
     string_fn = input_string_array_fn.to_number_of_symbols(now_resize_is-i)
     //пересчёт каждой суммы
-    summ_fn = to_one_fibbonachi_digit( string_fn.reduce( (sum,n) => sum+n ))
+    let digit_sum = string_fn.reduce( (sum,n) => sum+n )
+    summ_fn = to_one_fibbonachi_digit( digit_sum )
     //создание элемента 
     element[i] = document.createElement('div')
     //значение класса для первого элемента
     element[i].classList.add(class_Name+(i==0 ? '_first' : ''))
-    //содержимое пункта
-    element[i].innerHTML = `(${string_fn.length}) ${string_fn.join('')}  =  ${summ_fn}`
+    //содержимое пункта: после = сначала сумма цифр в скобках, затем свёрнутая цифра
+    element[i].innerHTML = `(${string_fn.length}) ${string_fn.join('')}  =  (${digit_sum}) ${summ_fn}`
     //добавление элемента
     to_Node.appendChild(element[i])
   }

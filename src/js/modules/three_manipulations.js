@@ -1,6 +1,5 @@
 import * as THREE from '../three.min.js'
 import { OrbitControls } from '../OrbitControls.js'
-import {history, history_counter} from '../modules/history.js'
 import {autofocus} from './camera_autofocus.js'
 
 /////////////////////////////////////////////////////////////////////////////

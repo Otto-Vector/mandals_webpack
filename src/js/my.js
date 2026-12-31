@@ -18,7 +18,7 @@ import {basic_colors, color_change_to_second,
 //модули THREE
 import {scene, camera, renderer,
         onWindowResize, animate, remove_all_objects_from_memory} from './modules/three_manipulations.js'
-import {plane_square_3x_algorithm, curtail_diamond_algorithm, chess_algorithm} from './modules/calc_mandalas_algorithms.js'
+import {plane_square_2x_algorithm, plane_square_3x_algorithm, curtail_diamond_algorithm, chess_algorithm} from './modules/calc_mandalas_algorithms.js'
 import {dots_visibler,
         color_material_for_border, color_material_set,
         charNumber_active,
@@ -82,8 +82,10 @@ function init() {
   //////////////////////////BEGIN/////////////////////////////////////////////////
   ///////////////////////////////////////////////////////////////////////////////
   //  задаёт разные мандалы
+  // 1 - квадрат (по два) Урсула                    +
+  // 10 - квадрат (по два) =11= Урсула              +
   // 2 - квадрат (по три) =11=                      +
-  // 4 - на квадрат (по три)                        + 
+  // 4 - на квадрат (по три)                        +
   // 3 - "ромб" (концентрация квадрата по три)      +
   // 5 - "ромб" (концентрация квадрата по три) =11= +
   // 8 - на квадрат шахматный расчёт (1вар)         +
@@ -153,6 +155,13 @@ function init() {
   ///////////ВЫБОР АЛГОРИТМА РАСЧЁТА///////////
   //высчитываем двумерный массив цветов для одной стороны мандалы
   let plane_of_colors = []
+
+  // 1 - квадрат (по два) Урсула                    +
+  // 10 - квадрат (по два) =11=                     +
+
+  if ( history[history_counter].selected_mandala.true_of(1,10) )
+    plane_of_colors = plane_square_2x_algorithm( string_for_algorithms,
+                                                 history[history_counter].selected_mandala.true_of(10) )
 
   // 2 - квадрат (по три) =11=                      +
   // 4 - на квадрат (по три)                        + 

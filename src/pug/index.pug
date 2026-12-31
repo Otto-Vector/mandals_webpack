@@ -69,7 +69,7 @@ body
         - {title: 'Приблизить', content : '+'},
         - {title: 'Отдалить', content : '-'},
         - {title: 'Развернуть на весь экран', content : '\u25A3'},
-        - {title: 'Сохранить настройки отображения', name : 'visual_check'},
+        - {title: 'Сохранить настройки отображения', name : 'visual_check', checked: true},
         - {title: 'Убрать помощь слева', content : '?', position : 'left'},
         - ];
 
@@ -78,7 +78,7 @@ body
       - if (!left_panel[i].name)
         .palitra_button( title=left_panel[i].title position = left_panel[i].position) #{left_panel[i].content}
       - else
-        +checkbox( {title: left_panel[i].title, name: left_panel[i].name} )
+        +checkbox( {title: left_panel[i].title, name: left_panel[i].name, checked: left_panel[i].checked} )
       - }
       
 
@@ -100,6 +100,8 @@ body
       label.select_mandala_type(for='select_mandala_type')
         //- | Выберите тип мандалы
         select#select_mandala_type.bg_arrow_down(name='select_mandala_type')
+          option(value='1') квадрат (по два) Урсула
+          option(value='10') квадрат (по два) =11= Урсула
           option(value='4') квадрат (по три)
           option(value='2') квадрат (по три) =11=
           option(value='3') квадрат (по три) "ромб"

@@ -5,7 +5,7 @@ import {camera, controls} from './three_manipulations.js'
 function autofocus() {
 
   //модификатор расчета размера отображения в зависимости от типа мандалы
-  let selected_mandala__modificator = history[history_counter].selected_mandala.true_of(2,3,4,5) ? 1 : 2
+  let selected_mandala__modificator = history[history_counter].selected_mandala.true_of(1,2,3,4,5,10) ? 1 : 2
 
   //размер объекта
   let lengthForView = history[history_counter].length_of_title*

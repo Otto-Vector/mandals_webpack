@@ -4,6 +4,28 @@ import {to_one_fibbonachi_digit, to_one_eleven_digit} from './support.js'
 /////////////////////АЛГОРИТМЫ ПОДСЧЁТА МАНДАЛ////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////
 
+////////квадрат по два (Урсула): сумма сверху и слева, без диагонали///////
+function plane_square_2x_algorithm(input_nums_in_fn, eleven = false) {
+
+  let matrix = []
+  matrix[0] = input_nums_in_fn
+  for (let i=1; i < input_nums_in_fn.length; i++) {
+    matrix[i] = [matrix[0][i]]
+  }
+
+  let fibbo_number
+  for (let y=1; y < input_nums_in_fn.length; y++)
+    for (let x=1; x < input_nums_in_fn.length; x++) {
+
+      fibbo_number = matrix[y-1][x] + matrix[y][x-1]
+      fibbo_number = !eleven ? to_one_fibbonachi_digit(fibbo_number) : to_one_eleven_digit(fibbo_number)
+
+      matrix[y].push(fibbo_number)
+    }
+
+  return matrix
+}
+
 ////////пластина мандалы из кубов по первому алгоритму (Юлин вариант)///////
 function plane_square_3x_algorithm(input_nums_in_fn, eleven = false) {//принимает одномерный массив чисел, созданных из введенной строки
 
@@ -105,4 +127,4 @@ function chess_algorithm(input_nums_fn, mirror_variant = false, eleven = false )
 }//возвращаем развёрнутую наоборот двумерную матрицу, потому как отображение с другого угла
 
 
-export {plane_square_3x_algorithm, curtail_diamond_algorithm, chess_algorithm}
+export {plane_square_2x_algorithm, plane_square_3x_algorithm, curtail_diamond_algorithm, chess_algorithm}

@@ -58,6 +58,8 @@ THREE.OrbitControls = function ( object, domElement, localElement ) {
 	// Set to true to disable this control
 	this.noPan = false;
 	this.keyPanSpeed = 7.0;	// pixels moved per arrow key push
+	// Left mouse pans instead of rotating when enabled
+	this.panWithLeftMouse = false;
 
 	// Set to true to automatically rotate around the target
 	this.autoRotate = false;
@@ -292,11 +294,19 @@ THREE.OrbitControls = function ( object, domElement, localElement ) {
 		event.preventDefault();
 
 		if ( event.button === 0 ) {
-			if ( scope.noRotate === true ) { return; }
+			if ( scope.panWithLeftMouse === true ) {
+				if ( scope.noPan === true ) { return; }
 
-			state = STATE.ROTATE;
+				state = STATE.PAN;
 
-			rotateStart.set( event.clientX, event.clientY );
+				panStart.set( event.clientX, event.clientY );
+			} else {
+				if ( scope.noRotate === true ) { return; }
+
+				state = STATE.ROTATE;
+
+				rotateStart.set( event.clientX, event.clientY );
+			}
 
 		} else if ( event.button === 1 ) {
 			if ( scope.noZoom === true ) { return; }
@@ -573,8 +583,8 @@ THREE.OrbitControls = function ( object, domElement, localElement ) {
 		state = STATE.NONE;
 	}
 
-	// this.domElement.addEventListener( 'contextmenu', function ( event ) { event.preventDefault(); }, false );
-	// this.localElement.addEventListener( 'mousedown', onMouseDown, false );
+	this.domElement.addEventListener( 'contextmenu', function ( event ) { event.preventDefault(); }, false );
+	this.domElement.addEventListener( 'mousedown', onMouseDown, false );
 	
 
 	// this.domElement.addEventListener( 'keydown', onKeyDown, false );

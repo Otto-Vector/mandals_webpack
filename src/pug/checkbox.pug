@@ -7,12 +7,14 @@ mixin checkbox(params)
   //-     title: ''           {string} - текст с названием (выводится 
   //-     name: ''            {string} - имя переменной для данного блока
   //-     value: ''           {string} - значение переменной для данного блока
+  //-     checked: false      {boolean} - значение чекбокса
 
   //- Вызов:
       +checkbox({
         title: 'Текст после чекбокса',
         name : '',
         value: ''
+        checked: false
       })
 
 
@@ -36,7 +38,8 @@ mixin checkbox(params)
     let {
       title       = '',
       name        = 'empty_name',
-      value       = 'empty_value'
+      value       = 'empty_value',
+      checked     = false,
                 } = params;
 
 
@@ -53,7 +56,7 @@ mixin checkbox(params)
         type  = default_type,
         name  = name,
         value = value,
-
+        checked = checked,
         )&attributes(attributes)
       span(class= box_class)
       //- span(class= text_class)= title

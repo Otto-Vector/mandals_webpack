@@ -51,5 +51,18 @@ function toggle_visibler(props, mode) {
   props.forEach( function(entry) { entry.visible = mode } )
 }
 
+//размер квадрата в размерном режиме: 0=10%, 1=20%, ..., 9=100%
+function size_scale_from_colornum(colornum) {
+  return (Number(colornum) + 1) / 10
+}
+
+//масштабирование объектов по номеру цвета/значения
+function apply_size_mode(objects, enabled) {
+  objects.forEach(function(entry) {
+    let scale = enabled ? size_scale_from_colornum(entry.colornum) : 1
+    entry.scale.set(scale, scale, 1)
+  })
+}
+
 export {to_one_fibbonachi_digit, to_one_eleven_digit, modification_to_normal,
-        all_visibler_colors, toggle_visibler}
+        all_visibler_colors, toggle_visibler, apply_size_mode}

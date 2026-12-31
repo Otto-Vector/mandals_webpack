@@ -1,6 +1,5 @@
 import * as THREE from '../three.min.js'
 import { OrbitControls } from '../OrbitControls.js'
-import {history, history_counter} from '../modules/history.js'
 import {autofocus} from './camera_autofocus.js'
 
 /////////////////////////////////////////////////////////////////////////////
@@ -25,6 +24,21 @@ import {autofocus} from './camera_autofocus.js'
 let controls = new THREE.OrbitControls (camera, renderer.domElement)
 controls.minDistance = 2 //минимальная 
 controls.maxDistance = 444 //максимальная дистанция при ручном приближении
+controls.noRotate = true
+controls.noPan = true
+controls.panWithLeftMouse = false
+
+//в режиме «на весь экран» включаем перемещение картинки мышью
+function set_canvas_pan_mode(enabled) {
+  controls.noPan = !enabled
+  controls.panWithLeftMouse = enabled
+
+  if (!enabled) {
+    controls.target.set(0, 0, 0)
+    autofocus()
+    controls.update()
+  }
+}
 
 /////функция изменения центровки камеры при изменении размера экрана///////////////
 function onWindowResize() {
@@ -108,4 +122,5 @@ function remove_all_objects_from_memory(object_to_clear) {
 }
 
   export {scene, camera, renderer,
-          onWindowResize, animate, remove_all_objects_from_memory, controls}
+          onWindowResize, animate, remove_all_objects_from_memory, controls,
+          set_canvas_pan_mode}

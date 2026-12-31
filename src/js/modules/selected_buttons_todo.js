@@ -1,12 +1,12 @@
 import {axis, plain_x_cube, grid_squares, border, scale_border, charNumber, dots} from '../my.js'
-import {camera} from './three_manipulations.js'
+import {camera, set_canvas_pan_mode} from './three_manipulations.js'
 import {unactive_visual_button, opacity_button} from '../default_values.js'
 import {history_counter, history} from './history.js'
 import {basic_colors, color_change_to_second, color_change_to_gray, gray_second} from './color_change.js'
 import {palitra, palitra_button__unactive_visibler, palitra_button__colored,
         palitra_button__default_pos_value, statistic_item__zero, statistic__value_counter,
         palitra_button__check_unactive} from '../nodmodules/palitra_sort_buttons.js'
-import {all_visibler_colors, toggle_visibler} from './support.js'
+import {all_visibler_colors, toggle_visibler, apply_size_mode} from './support.js'
 import {color_material_for_border, color_material_set} from './visual_constructors.js'
 import {help_panel_vis} from '../nodmodules/help_description.js'
 
@@ -21,7 +21,10 @@ for (let i = 0; i < palitra.length; i++) {
 
 //кнопка возврата панелей после режима «только канвас»
 let canvas_only_exit = document.querySelector("#canvas_only_exit")
-canvas_only_exit.onmousedown = () => document.body.classList.remove("canvas_only")
+canvas_only_exit.onmousedown = () => {
+  document.body.classList.remove("canvas_only")
+  set_canvas_pan_mode(false)
+}
 
 ////функция проверки нажатой кнопки боковых панелей
 function selected_button(selected_target) { //передаётся символ внутри кнопки
@@ -208,6 +211,14 @@ function selected_button(selected_target) { //передаётся символ 
 
   }
 
+  //размерный режим//
+  if (selected_html_content === "%") {
+    apply_size_mode(
+      [...axis, ...plain_x_cube, ...dots],
+      history[history_counter].swich_mode('size_mode')
+    )
+  }
+
   //отдаление/приближение//
   if (selected_html_content === "+") {
     camera.position.z = (camera.position.z > 10) ? camera.position.z - 9 : 10
@@ -219,6 +230,7 @@ function selected_button(selected_target) { //передаётся символ 
   //скрытие панелей и кнопок, остаётся только канвас
   if (selected_html_content == "\u25A3") {
     document.body.classList.add("canvas_only")
+    set_canvas_pan_mode(true)
   }
 
   //активация панели помощи справа или слева
@@ -271,6 +283,9 @@ function check_left_panel() {
 
   //"∙"
   palitra[face["∙"]].classList.toggle(unactive_visual_button, !history[history_counter].dots_mode)
+
+  //"%"
+  palitra[face["%"]].classList.toggle(unactive_visual_button, !history[history_counter].size_mode)
 }
 
 export {selected_button, check_left_panel}

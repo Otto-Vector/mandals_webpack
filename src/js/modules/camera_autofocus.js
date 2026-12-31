@@ -1,5 +1,5 @@
 import {history, history_counter} from './history.js'
-import {camera} from './three_manipulations.js'
+import {camera, controls} from './three_manipulations.js'
 
 
 function autofocus() {
@@ -38,7 +38,9 @@ function autofocus() {
   //исходная формула из которой родилась предыдущая
   // camera.fov = 2 * Math.atan( ( lengthForView / vh_mode ) / ( 2 * vDist ) ) * ( 180 / Math.PI )
 
-  camera.position.set( 0, 0, camera_range)  
+  camera.position.set( 0, 0, camera_range)
+  controls.target.set( 0, 0, 0 )
+  controls.update()
 }
 
 export {autofocus}

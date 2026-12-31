@@ -120,6 +120,14 @@ body.canvas_only {
         display: none;
     }
 
+    canvas {
+        cursor: grab;
+    }
+
+    canvas:active {
+        cursor: grabbing;
+    }
+
     #canvas_only_exit {
         display: block;
     }

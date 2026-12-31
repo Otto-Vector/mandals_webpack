@@ -13,6 +13,7 @@ let history_default = {
           border_mode				: true,
           border_color			: -1,
           number_mode				: false,
+          size_mode					: false,
           visible_colors  	: [true,true,true,true,true,true,true,true,true,true],
           second_color_mode : false,
           gray_mode         : true,
@@ -53,6 +54,7 @@ function copy_history_visual() {
   history[history_counter].grid_mode_for_dots = history[history_counter-1].grid_mode_for_dots
   history[history_counter].border_mode 				= history[history_counter-1].border_mode
   history[history_counter].number_mode 				= history[history_counter-1].number_mode
+  history[history_counter].size_mode 					= history[history_counter-1].size_mode
 }
 
 function so_crit_value_add(_new_){

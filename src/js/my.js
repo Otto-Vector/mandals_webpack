@@ -10,7 +10,7 @@ import {max_expansion_length,
 //модули переменных и функций поддержки
 import './modules/prototypes.js' //прототипизированные функции
 import {modification_to_normal, to_one_fibbonachi_digit,
-        all_visibler_colors, toggle_visibler} from './modules/support.js'
+        all_visibler_colors, toggle_visibler, apply_size_mode} from './modules/support.js'
 import {basic_colors, color_change_to_second,
         color_change_to_gray, gray_second} from './modules/color_change.js'
 
@@ -198,6 +198,9 @@ function init() {
   
   //отображение цветов, в зависимости от режима
   all_visibler_colors(history[history_counter].dots_mode ? dots : [...axis, ...plain_x_cube], history[history_counter].visible_colors)
+
+  //размер квадратов и точек по текущему значению
+  apply_size_mode([...axis, ...plain_x_cube, ...dots], history[history_counter].size_mode)
   
   
   //создаём сетку
